@@ -286,7 +286,7 @@ def fit_binning(x, y, categorical):
         return ("cat", set(share[share >= 0.02].index))
     edges = list(np.unique(x.dropna().quantile(np.linspace(0, 1, 7)).values))[1:-1]
     while edges:                       # merge bins until the bad rate is monotonic
-        rate = y[x.notna()].groupby(np.digitize(x.dropna(), edges)).mean()
+        rate = y[x.notna()].groupby(np.digitize(x.dropna(), edges, right=True)).mean()
         step = np.diff(rate.values)
         sign = np.sign(rate.values[-1] - rate.values[0]) or 1
         wrong = np.where(step * sign < 0)[0]
