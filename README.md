@@ -10,7 +10,7 @@ A portfolio project, not a production or lending system.
 |---|---|---|---|---|
 | XGBoost (primary) | 0.773 | 0.546 | 0.414 | 0.0669 |
 | LightGBM | 0.770 | 0.541 | 0.409 | 0.0671 |
-| WOE scorecard | 0.749 | 0.498 | 0.370 | 0.0688 |
+| WOE scorecard | 0.750 | 0.500 | 0.374 | 0.0688 |
 
 - 147 raw features reduced to 30. More features added almost no CV AUC (0.7769 at 30, 0.7775 at 40).
 - Calibration: all five grades pass the binomial test; Hosmer-Lemeshow p = 0.15.
